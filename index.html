@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bright Eduful - Cyber Security Professional</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    :root {
+      --primary: #00ff9d;
+      --secondary: #2c98f0;
+      --dark: #0a0e17;
+      --light: #f0f0f0;
+      --gray: #aaa;
+      --dark-transparent: rgba(10, 14, 23, 0.9);
+    }
+    
+    body {
+      background: var(--dark);
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Header & Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--dark-transparent);
+      padding: 15px 0;
+      z-index: 1000;
+      transition: 0.3s;
+      backdrop-filter: blur(10px);
+    }
+    
+    header.scrolled {
+      padding: 10px 0;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+    
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      text-shadow: 0 0 10px var(--primary);
+      display: flex;
+      align-items: center;
+    }
+    
+    .nav-links {
+      list-style: none;
+      display: flex;
+      transition: transform 0.3s ease;
+    }
+    
+    .nav-links li {
+      margin-left: 25px;
+      position: relative;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 24px;
+    }
+    
+    /* Hero Section with Big Background Image */
+    .hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  padding: 0 20px;
+  overflow: hidden;
+    .profile-img-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 48px;
+    }
+    .profile-img {
+  width: 340px;
+  height: 340px;
+      object-fit: cover;
+  object-position: center 30%;
+      border-radius: 50%;
+      box-shadow: 0 0 32px 8px var(--primary), 0 4px 32px rgba(0,0,0,0.15);
+      border: 6px solid #222;
+      background: var(--dark);
+      display: block;
+      transition: box-shadow 0.3s;
+    }
+    .profile-img:hover {
+      box-shadow: 0 0 48px 16px var(--primary), 0 4px 32px rgba(0,0,0,0.25);
+    }
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+  display: none;
+    }
+    
+    .hero-content {
+      max-width: 800px;
+      z-index: 1;
+    }
+    
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      background: linear-gradient(45deg, var(--secondary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .typing {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      display: block;
+      min-height: 60px;
+    }
+    
+    .hero-content p {
+      color: var(--light);
+      margin: 20px 0;
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(45deg, var(--secondary), var(--primary));
+      padding: 15px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      margin-top: 20px;
+      font-size: 1.1rem;
+    }
+    
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      transition: all 0.4s;
+      z-index: -1;
+    }
+    
+    .cta-btn:hover::before {
+      left: 0;
+    }
+    
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 255, 157, 0.3);
+    }
+    
+    /* Sections */
+    section {
+      padding: 100px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    section h2 {
+      position: relative;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      display: inline-block;
+    }
+    
+    section h2::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(45deg, var(--secondary), var(--primary));
+      border-radius: 2px;
+    }
+    
+    /* About Section */
+    .about p {
+      max-width: 700px;
+      color: #ccc;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    
+    /* Resume Section */
+    .resume-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+    
+    .resume-category {
+      margin-bottom: 40px;
+    }
+    
+    .resume-category h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+    }
+    
+    .resume-category h3 i {
+      margin-right: 10px;
+      background: rgba(0, 255, 157, 0.1);
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      border-radius: 50%;
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 30px;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 25px;
+      width: 2px;
+      height: calc(100% - 10px);
+      background: var(--primary);
+    }
+    
+    .timeline-item:last-child::after {
+      display: none;
+    }
+    
+    .timeline-item h4 {
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+    }
+    
+    .timeline-item .date {
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+    
+    .timeline-item p {
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+    
+    .timeline-item ul {
+      padding-left: 20px;
+      color: var(--gray);
+    }
+    
+    .timeline-item li {
+      margin-bottom: 5px;
+    }
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    
+    .skill-category {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .skill-category h4 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+    
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .skill {
+      background: rgba(0, 255, 157, 0.1);
+      color: var(--primary);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    
+    .service {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px 20px;
+      border-radius: 10px;
+      transition: 0.3s;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .service:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 255, 157, 0.2);
+      border-color: var(--primary);
+    }
+    
+    .service i {
+      font-size: 40px;
+      color: var(--primary);
+      margin-bottom: 20px;
+      background: rgba(0, 255, 157, 0.1);
+      width: 80px;
+      height: 80px;
+      line-height: 80px;
+      border-radius: 50%;
+      text-align: center;
+    }
+    
+    .service h3 {
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+    
+    .service p {
+      color: var(--gray);
+    }
+    
+    /* Portfolio Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .project {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 10px;
+      transition: 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .project::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 0;
+      background: linear-gradient(to bottom, var(--secondary), var(--primary));
+      transition: height 0.3s;
+    }
+    
+    .project:hover::before {
+      height: 100%;
+    }
+    
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(44, 152, 240, 0.2);
+      border-color: var(--secondary);
+    }
+    
+    .project h3 {
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .project p {
+      color: var(--gray);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .project a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+    
+    .project a i {
+      margin-left: 5px;
+      transition: transform 0.3s;
+    }
+    
+    .project a:hover i {
+      transform: translateX(5px);
+    }
+    
+    /* Contact Section */
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+    }
+    
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px 20px;
+      border-radius: 8px;
+      transition: 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .contact-item:hover {
+      transform: translateX(5px);
+      border-color: var(--primary);
+    }
+    
+    .contact-item i {
+      color: var(--primary);
+      font-size: 20px;
+      min-width: 30px;
+      text-align: center;
+    }
+    
+    .contact-form {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--light);
+    }
+    
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: white;
+      transition: 0.3s;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(0, 255, 157, 0.2);
+    }
+    
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    /* Social Links */
+    .socials {
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+    
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      margin: 0 10px;
+      color: #fff;
+      transition: 0.3s;
+      font-size: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .socials a:hover {
+      background: linear-gradient(45deg, var(--secondary), var(--primary));
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(44, 152, 240, 0.3);
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, var(--secondary), var(--primary));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      z-index: 999;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Form Status Messages */
+    .form-status {
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 15px;
+      display: none;
+    }
+    
+    .form-status.success {
+      background: rgba(0, 255, 157, 0.1);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      display: block;
+    }
+    
+    .form-status.error {
+      background: rgba(255, 0, 0, 0.1);
+      color: #ff4d4d;
+      border: 1px solid #ff4d4d;
+      display: block;
+    }
+    
+    /* Project Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(10, 14, 23, 0.95);
+      z-index: 10000;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    
+    .modal-content {
+      background-color: var(--dark);
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 800px;
+      position: relative;
+      border: 1px solid var(--primary);
+      box-shadow: 0 0 30px rgba(0, 255, 157, 0.2);
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      color: var(--primary);
+      font-size: 28px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    .close-modal:hover {
+      color: var(--secondary);
+    }
+    
+    .modal-header {
+      margin-bottom: 20px;
+    }
+    
+    .modal-body {
+      margin-bottom: 30px;
+    }
+    
+    .modal-footer {
+      display: flex;
+      gap: 15px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+        z-index: 1001;
+      }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: var(--dark);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 0;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        transition: right 0.3s;
+      }
+      .nav-links.active {
+        right: 0;
+      }
+      .nav-links li {
+        margin: 15px 0;
+      }
+      .hero {
+        flex-direction: column;
+        min-height: unset;
+        padding-top: 120px;
+        padding-bottom: 40px;
+      }
+      .hero-content {
+        text-align: center;
+        max-width: 100%;
+      }
+      .profile-img-container {
+        margin-left: 0;
+        margin-top: 32px;
+        justify-content: center;
+      }
+      .profile-img {
+        width: 220px;
+        height: 220px;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .typing {
+        font-size: 1.3rem;
+        min-height: 40px;
+      }
+      section h2 {
+        font-size: 2rem;
+      }
+      .resume-container {
+        grid-template-columns: 1fr;
+      }
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      .modal-content {
+        margin: 10% auto;
+        padding: 20px;
+      }
+      .hero > div {
+        flex-direction: column !important;
+        gap: 0 !important;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 1.3rem;
+      }
+      .typing {
+        font-size: 1rem;
+      }
+      section {
+        padding: 60px 10px;
+      }
+      .profile-img {
+        width: 140px;
+        height: 140px;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Animation for section reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <nav>
+      <div class="logo">Bright <span style="color: var(--secondary);">Eduful</span></div>
+      <button class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Big Background Image -->
+  <section class="hero" id="hero">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap;">
+      <div class="hero-content">
+        <h1>Hello, I'm Bright Eduful</h1>
+        <span class="typing"></span>
+        <p>Dedicated cybersecurity analyst with expertise in threat analysis, vulnerability management, and incident response. Adept at identifying and mitigating security risks with a proactive approach to learning and adapting to new cyber threats.</p>
+        <a href="#portfolio" class="cta-btn">See Portfolio</a>
+      </div>
+      <div class="profile-img-container">
+        <img src="WhatsApp Image 2025-09-14 at 13.03.36_748df3ed.jpg" alt="Profile Picture" class="profile-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about reveal">
+    <h2>About Me</h2>
+    <p>I'm a passionate Cyber Security Professional based in Accra, Ghana, currently pursuing my BSc in Cybersecurity at Ghana Communication Technology University. My coursework includes web programming, computer networking, operating systems, hacking tools, OSINT, and SIEM tools.</p>
+    <p>I'm committed to safeguarding digital assets and enhancing security measures through analytical skills and a deep passion for cybersecurity. My approach combines technical expertise with strategic thinking to create comprehensive security solutions.</p>
+  </section>
+
+  <!-- Resume Section -->
+  <section id="resume" class="reveal">
+  <h2>My Resume</h2>
+  <a href="resume (1).pdf" download class="download-btn" style="display:inline-block;margin:16px 0;padding:10px 24px;background:var(--primary);color:#0a0e17;font-weight:600;border-radius:6px;text-decoration:none;box-shadow:0 2px 8px rgba(0,255,157,0.15);transition:background 0.2s;">Download Resume (PDF)</a>
+  <div class="resume-container">
+      <div>
+        <div class="resume-category">
+          <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+          <div class="timeline-item">
+            <h4>BSc Cybersecurity</h4>
+            <span class="date">02/2024 - Present</span>
+            <p>Ghana Communication Technology University</p>
+            <ul>
+              <li>Web Programming and Development</li>
+              <li>Computer Networking</li>
+              <li>Operating Systems</li>
+              <li>Hacking Tools and Kali Linux</li>
+              <li>OSINT Tools</li>
+              <li>SIEM Tools</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="resume-category">
+          <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+          <div class="timeline-item">
+            <h4>Cybersecurity Intern</h4>
+            <span class="date">05/2024 - 06/2024</span>
+            <p>Mastercard</p>
+            <ul>
+              <li>Defended the company's network from cyber threats through simulation</li>
+              <li>Identified and contained simulated cyber attacks</li>
+              <li>Analyzed system logs and network traffic to determine root causes</li>
+              <li>Developed plans to remediate attacks and prevent future incidents</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <h4>Cybersecurity Analyst Intern</h4>
+            <span class="date">08/2024 - 09/2024</span>
+            <p>JPMorgan Chase</p>
+            <ul>
+              <li>Participated in hands-on cybersecurity job simulation</li>
+              <li>Focused on vulnerability management and incident response</li>
+              <li>Developed security analysis frameworks</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <h4>SOC Analyst Job Simulation</h4>
+            <span class="date">09/2024 - 10/2024</span>
+            <p>Commonwealth Bank</p>
+            <ul>
+              <li>Threat hunting in simulated environments</li>
+              <li>Identity and access management</li>
+              <li>Disaster recovery and business continuity planning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="resume-category">
+          <h3><i class="fas fa-tools"></i> Skills</h3>
+          <div class="skills-grid">
+            <div class="skill-category">
+              <h4>Programming</h4>
+              <div class="skill-list">
+                <span class="skill">C++</span>
+                <span class="skill">Python</span>
+                <span class="skill">JavaScript</span>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <h4>Cybersecurity</h4>
+              <div class="skill-list">
+                <span class="skill">Incident Response</span>
+                <span class="skill">Computer Networking</span>
+                <span class="skill">NIST Framework</span>
+                <span class="skill">ISO Standards</span>
+                <span class="skill">Cryptography</span>
+                <span class="skill">Risk Management</span>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <h4>Tools</h4>
+              <div class="skill-list">
+                <span class="skill">Nmap</span>
+                <span class="skill>Splunk</span>
+                <span class="skill">ELK Stack</span>
+                <span class="skill">Kali Linux</span>
+                <span class="skill">OSINT Tools</span>
+                <span class="skill">SIEM Tools</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="resume-category">
+          <h3><i class="fas fa-certificate"></i> Certifications</h3>
+          <div class="timeline-item">
+            <ul>
+              <li>Google Cybersecurity Professional</li>
+              <li>APlsec API Penetration Testing</li>
+              <li>ISC2 Certified in Cybersecurity</li>
+              <li>Google Data Analytics</li>
+              <li>Splunk Expert</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="resume-category">
+          <h3><i class="fas fa-heart"></i> Interests</h3>
+          <div class="timeline-item">
+            <ul>
+              <li>Security research on new threats and vulnerabilities</li>
+              <li>Hacking and penetration testing</li>
+              <li>Security awareness campaigns</li>
+              <li>Threat intelligence analysis</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="reveal">
+    <h2>My Services</h2>
+    <div class="services-grid">
+      <div class="service">
+        <i class="fas fa-shield-alt"></i>
+        <h3>Security Audits</h3>
+        <p>Comprehensive audits to identify vulnerabilities and mitigate risks in your systems and networks.</p>
+      </div>
+      <div class="service">
+        <i class="fas fa-lock"></i>
+        <h3>Penetration Testing</h3>
+        <p>Simulating real-world attacks to strengthen defenses and patch security weaknesses effectively.</p>
+      </div>
+      <div class="service">
+        <i class="fas fa-network-wired"></i>
+        <h3>Network Defense</h3>
+        <p>Designing secure network architectures and implementing monitoring systems for threat detection.</p>
+      </div>
+      <div class="service">
+        <i class="fas fa-cloud"></i>
+        <h3>Cloud Security</h3>
+        <p>Securing cloud environments across multiple platforms and enforcing security best practices.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="reveal">
+    <h2>Portfolio</h2>
+    <div class="projects-grid">
+      <div class="project">
+        <h3>Vulnerability Scanner</h3>
+        <p>Developed a vulnerability scanner using Python and Nmap for automated security assessments.</p>
+        <a href="#" class="view-project" data-project="1">View Project <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="project">
+        <h3>Threat Hunting Project</h3>
+        <p>Created a threat hunting project using Splunk and ELK to identify and analyze potential threats.</p>
+        <a href="#" class="view-project" data-project="2">View Project <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="project">
+        <h3>Security Awareness Campaign</h3>
+        <p>Designed and implemented a security awareness campaign with phishing simulations and security quizzes.</p>
+        <a href="#" class="view-project" data-project="3">View Project <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="reveal">
+    <h2>Contact Me</h2>
+    <div class="contact-container">
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Tesano, Accra, Ghana</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>+233 24 525 1204</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>brighteduful22@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-clock"></i>
+          <span>Available: Mon - Fri, 9AM - 5PM GMT</span>
+        </div>
+      </div>
+      <div class="contact-form">
+  <form action="https://formspree.io/f/xgvljoyv" method="POST" id="contactForm" autocomplete="on">
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input type="text" name="name" id="contact-name" required autocomplete="name" placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Your Email</label>
+            <input type="email" name="email" id="contact-email" required autocomplete="email" placeholder="Enter your email address">
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Your Message</label>
+            <textarea name="message" id="contact-message" required rows="5" placeholder="Type your message here..."></textarea>
+          </div>
+          <button type="submit" class="cta-btn" aria-label="Send your message">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Links -->
+  <div class="socials">
+    <a href="https://www.linkedin.com/in/brighteduful/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://github.com/brighteduful" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    <a href="https://instagram.com/cybernun220" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.snapchat.com/add/nhana_kwam?share_id=xcOiorOisKo&locale=en-US" aria-label="Snapchat"><i class="fab fa-snapchat-ghost"></i></a>
+    <a href="https://www.tiktok.com/@incognito221122otto" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    <a href="https://brighteduful.github.io/Bright-edudul-portfolio/" aria-label="Portfolio"><i class="fas fa-briefcase"></i></a>
+  </div>
+
+  <!-- Project Modals -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="modal-header">
+        <h2 id="modalTitle">Project Title</h2>
+      </div>
+      <div class="modal-body">
+        <p id="modalDescription">Project description goes here.</p>
+        <div id="modalDetails"></div>
+      </div>
+      <div class="modal-footer">
+        <a href="#" class="cta-btn" id="modalLiveLink" target="_blank">View Live</a>
+        <a href="#" class="cta-btn" id="modalGithubLink" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <a href="#hero" class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <footer>
+    <p>© 2025 Bright Eduful. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Clear contact form after successful Formspree submission
+    document.addEventListener('DOMContentLoaded', function() {
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          // Wait for Formspree redirect, then clear fields
+          setTimeout(() => {
+            contactForm.reset();
+          }, 100);
+        });
+      }
+    });
+    // Project data
+    const projects = {
+      1: {
+        title: "Vulnerability Scanner",
+        description: "Developed a vulnerability scanner using Python and Nmap for automated security assessments.",
+        details: "<p>This project involved creating a custom vulnerability scanner that automates the process of security assessment. The tool integrates Nmap for network discovery and vulnerability scanning capabilities with a custom Python backend for analysis and reporting.</p><h4>Key Features:</h4><ul><li>Automated network scanning and host discovery</li><li>Integration with Nmap vulnerability scripts</li><li>Custom vulnerability detection algorithms</li><li>Detailed reporting with risk assessment</li><li>Export functionality for reports in multiple formats</li></ul>",
+        liveLink: "#",
+        githubLink: "#"
+      },
+      2: {
+        title: "Threat Hunting Project",
+        description: "Created a threat hunting project using Splunk and ELK to identify and analyze potential threats.",
+        details: "<p>This project focused on developing a comprehensive threat hunting framework using Splunk and the ELK stack (Elasticsearch, Logstash, Kibana). The system aggregates logs from multiple sources and applies advanced analytics to detect potential security threats.</p><h4>Key Features:</h4><ul><li>Centralized log collection from diverse sources</li><li>Custom detection rules for known threat patterns</li><li>Machine learning algorithms for anomaly detection</li><li>Interactive dashboards for threat visualization</li><li>Automated alerting system for critical threats</li></ul>",
+        liveLink: "#",
+        githubLink: "#"
+      },
+      3: {
+        title: "Security Awareness Campaign",
+        description: "Designed and implemented a security awareness campaign with phishing simulations and security quizzes.",
+        details: "<p>This initiative involved creating a comprehensive security awareness program for organizational training. The campaign included phishing simulation exercises, interactive security quizzes, and educational materials to improve security hygiene among employees.</p><h4>Key Features:</h4><ul><li>Phishing simulation platform with realistic scenarios</li><li>Interactive quizzes with scoring system</li><li>Educational content on various security topics</li><li>Progress tracking and reporting dashboard</li><li>Customizable content for different departments</li></ul>",
+        liveLink: "#",
+        githubLink: "#"
+      }
+    };
+
+    // Typing effect
+    const roles = ["Cyber Security Professional", "Penetration Tester", "DevSecOps Enthusiast"];
+    let i = 0, j = 0, txt = "", isDeleting = false;
+    
+    function type() {
+      const current = roles[i];
+      txt = isDeleting ? current.substring(0, j--) : current.substring(0, j++);
+      document.querySelector(".typing").textContent = txt;
+      if (!isDeleting && j === current.length + 1) {
+        // Wait until the full word is shown before deleting
+        isDeleting = true;
+        setTimeout(type, 1500);
+      } else if (isDeleting && j === 0) {
+        isDeleting = false;
+        i = (i + 1) % roles.length;
+        setTimeout(type, 500);
+      } else {
+        setTimeout(type, isDeleting ? 80 : 120);
+      }
+    }
+    
+    // Mobile navigation toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      hamburger.innerHTML = navLinks.classList.contains('active') 
+        ? '<i class="fas fa-times"></i>' 
+        : '<i class="fas fa-bars"></i>';
+    });
+    
+    // Close mobile nav when clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+    
+    // Header scroll effect
+    const header = document.getElementById('header');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+    
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTop.classList.add('active');
+      } else {
+        backToTop.classList.remove('active');
+      }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Form submission
+    // Formspree handles form submission and response
+    
+    // Scroll reveal animation
+    function revealElements() {
+      const elements = document.querySelectorAll('.reveal');
+      
+      elements.forEach(element => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < windowHeight - elementVisible) {
+          element.classList.add('active');
+        }
+      });
+    }
+    
+    window.addEventListener('scroll', revealElements);
+    window.addEventListener('load', revealElements);
+    
+    // Project modal functionality
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalDetails = document.getElementById('modalDetails');
+    const modalLiveLink = document.getElementById('modalLiveLink');
+    const modalGithubLink = document.getElementById('modalGithubLink');
+    const closeModal = document.querySelector('.close-modal');
+    
+    document.querySelectorAll('.view-project').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const projectId = this.getAttribute('data-project');
+        const project = projects[projectId];
+        
+        if (project) {
+          modalTitle.textContent = project.title;
+          modalDescription.textContent = project.description;
+          modalDetails.innerHTML = project.details;
+          modalLiveLink.href = project.liveLink;
+          modalGithubLink.href = project.githubLink;
+          modal.style.display = 'block';
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+    
+    closeModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    });
+    
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+    });
+    
+    // Start typing effect after page loads
+    window.addEventListener('load', type);
+  </script>
+</body>
+</html>
